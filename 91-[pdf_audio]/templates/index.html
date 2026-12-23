@@ -1,0 +1,42 @@
+{% from 'bootstrap5/form.html' import render_form %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="{{ url_for('static', filename='styles.css') }}" rel="stylesheet" />
+    <title>PDF - Audiobook | Summer Beach</title>
+</head>
+
+<body>
+
+    <main class="beach-container">
+
+        <header class="header">
+            <div class="beach-icon">🏖️</div>
+            <h1>Summer Audiobook</h1>
+            <p class="subtitle">Turn your PDFs into waves of words.</p>
+        </header>
+
+        <section class="form-section">
+            {{ render_form(pdfForm) }}
+        </section>
+
+        <section class="audio-section">
+            <h2>☀️ Your Beachside Audio</h2>
+
+            <audio controls>
+                <source src="{{ url_for('static', filename=audio_file) }}" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+        </section>
+
+        <footer class="footer">
+            🌊 SUNSHINE • SAND • STORIES 🌴
+        </footer>
+
+    </main>
+
+</body>
+</html>

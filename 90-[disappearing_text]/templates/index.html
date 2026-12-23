@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FROST.EXE — Disappearing Text</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #dcecf5;
+            color: #25465d;
+            font-family: 'Courier New', monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            background-image:
+                radial-gradient(#a8c9dc 1px, transparent 1px);
+            background-size: 22px 22px;
+        }
+
+        /* HEADER */
+
+        header {
+            width: 100%;
+            background: #25465d;
+            color: #e5f5ff;
+            padding: 23px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 5px solid #8bbbd3;
+            box-shadow: 0 4px 0 #b5d4e5;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .logo span {
+            color: #8ed5f2;
+        }
+
+        .tagline {
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: #b9d9e9;
+        }
+
+        /* MAIN */
+
+        main {
+            width: 100%;
+            max-width: 850px;
+            padding: 85px 35px 60px;
+            flex: 1;
+        }
+
+        .intro {
+            margin-bottom: 40px;
+        }
+
+        .intro h1 {
+            font-size: 36px;
+            font-weight: bold;
+            letter-spacing: -2px;
+            color: #25465d;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .intro p {
+            font-size: 13px;
+            color: #63869d;
+            line-height: 2;
+            letter-spacing: 0.5px;
+        }
+
+        .system-label {
+            font-size: 11px;
+            color: #54839d;
+            margin-bottom: 12px;
+            letter-spacing: 2px;
+        }
+
+        /* WRITING WINDOW */
+
+        .writing-area {
+            background: #f3faff;
+            border: 3px solid #527e99;
+            outline: 2px solid #a5c9dc;
+            outline-offset: 5px;
+            min-height: 420px;
+            padding: 35px 40px;
+            box-shadow: 8px 8px 0 rgba(56, 101, 128, 0.18);
+            position: relative;
+        }
+
+        .window-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px dashed #b3d1e1;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            font-size: 11px;
+            letter-spacing: 1px;
+            color: #6a9bb4;
+        }
+
+        .window-icons {
+            letter-spacing: 5px;
+            color: #527e99;
+            font-weight: bold;
+        }
+
+        pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-family: 'Courier New', monospace;
+            font-size: 19px;
+            line-height: 1.9;
+            color: #25465d;
+            min-height: 300px;
+            outline: none;
+        }
+
+        /* DECORATIVE DETAILS */
+
+        .bottom-decoration {
+            margin-top: 35px;
+            display: flex;
+            justify-content: space-between;
+            color: #729bb2;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        .snowflake {
+            color: #6ca8c7;
+            font-size: 20px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            width: 100%;
+            padding: 25px;
+            background: #25465d;
+            color: #b9d9e9;
+            text-align: center;
+            font-size: 11px;
+            letter-spacing: 3px;
+            border-top: 4px solid #8bbbd3;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+            header {
+                padding: 20px 6%;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .tagline {
+                font-size: 8px;
+                letter-spacing: 1px;
+            }
+
+            main {
+                padding: 65px 25px 50px;
+            }
+
+            .intro h1 {
+                font-size: 27px;
+            }
+
+            .writing-area {
+                padding: 25px 20px;
+                min-height: 380px;
+            }
+
+            pre {
+                font-size: 16px;
+            }
+        }
+
+        .writing-area {
+            position: relative;
+            overflow: hidden;
+        }
+
+        #timeout-overlay {
+            position: absolute;
+            inset: 0;
+            background: #25465d;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .timeout-content {
+            color: #e5f5ff;
+            font-family: 'Courier New', monospace;
+            padding: 20px;
+        }
+
+        .timeout-icon {
+            font-size: 55px;
+            color: #8ed5f2;
+            margin-bottom: 20px;
+        }
+
+        .timeout-content h1 {
+            font-size: 32px;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+        }
+
+        .timeout-content p {
+            font-size: 13px;
+            letter-spacing: 2px;
+            margin-bottom: 35px;
+            color: #8ed5f2;
+        }
+
+        .timeout-content span {
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: #b9d9e9;
+        }
+
+        #restart-button {
+            margin-top: 30px;
+            padding: 13px 25px;
+            background: #8ed5f2;
+            color: #25465d;
+            border: 2px solid #8ed5f2;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        #restart-button:hover {
+            background: transparent;
+            color: #8ed5f2;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">FROST<span>.EXE</span></div>
+        <div class="tagline">WINTER WRITING SYSTEM</div>
+    </header>
+
+    <main>
+
+        <div class="intro">
+            <h1>✳ Welcome to the cold.</h1>
+            <p>
+                [ SYSTEM ONLINE ]<br>
+                Keep typing to preserve your thoughts.<br>
+                Stop typing, and let the frost take over.
+            </p>
+        </div>
+
+        <div class="system-label">
+            &gt;&gt; TERMINAL_01 / TEMPORARY MEMORY
+        </div>
+
+        <div class="writing-area">
+
+            <div class="window-bar">
+                <span>✳ UNTITLED.TXT</span>
+                <span class="window-icons">_ □ ×</span>
+            </div>
+
+            <pre id="output"></pre>
+
+            <div id="timeout-overlay">
+                <div class="timeout-content">
+                    <div class="timeout-icon">❄</div>
+                    <h1>TIME RAN OUT</h1>
+                    <p>YOUR THOUGHTS HAVE FROZEN.</p>
+                    <span>END OF TRANSMISSION_</span>
+
+                    <button id="restart-button" onclick="restartApp()">
+                        ↻ TRY AGAIN
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-decoration">
+            <span>✳ MEMORY IS TEMPORARY</span>
+            <span class="snowflake">❄</span>
+            <span>END OF TRANSMISSION</span>
+        </div>
+
+    </main>
+
+    <footer>
+        FROST.EXE &nbsp;|&nbsp; EST. 198X &nbsp;|&nbsp; STAY COLD
+    </footer>
+
+    <script>
+        let touched = false;
+
+        document.addEventListener("keydown", async function(event) {
+            const response = await fetch("/keystroke", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ key: event.key })
+            });
+
+            const data = await response.json();
+            touched = true;
+
+            document.getElementById("output").textContent = data.keys;
+        });
+
+        setInterval(async function() {
+            const response = await fetch("/status");
+            const data = await response.json();
+
+            if (data.keys === "TIME RAN OUT") {
+                document.getElementById("timeout-overlay").style.display = "flex";
+            }
+
+            document.getElementById("output").textContent = data.keys;
+            document.getElementById("output").style.color = data.keys_color
+        }, 50);
+
+        async function restartApp() {
+            const response = await fetch("/restart", {
+                method: "POST"
+            });
+
+            document.getElementById("timeout-overlay").style.display = "none";
+            document.getElementById("output").textContent = "";
+        }
+    </script>
+
+</body>
+</html>

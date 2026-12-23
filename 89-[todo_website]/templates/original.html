@@ -1,0 +1,56 @@
+
+{#==========================================================================================#}
+{#ORIGINAL CODE FROM ELDRIDGE#}
+{# Code in index.html is all chatgpt generated :)  #}
+
+{#{% from 'bootstrap5/form.html' import render_form %}#}
+{##}
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <title>ToDo List</title>#}
+{#    <style>#}
+{#        input[type="checkbox"]:checked + label {#}
+{#            text-decoration: line-through;#}
+{#            color: #818181;#}
+{#        }#}
+{##}
+{#        input[type="checkbox"] {#}
+{#            width: 20px;#}
+{#            height: 20px;#}
+{#            accent-color: #0066cc; /* Optional: customizes the fill color */#}
+{#            cursor: pointer;#}
+{#        }#}
+{##}
+{#        li {#}
+{#            margin: 10px;#}
+{#        }#}
+{##}
+{#        ul {#}
+{#            list-style: none;#}
+{#        }#}
+{##}
+{#    </style>#}
+{#</head>#}
+{##}
+{#<body>#}
+{#    <h1>Task Manager</h1>#}
+{##}
+{#    {{ render_form(add_task) }}#}
+{##}
+{#    <ul>#}
+{#        {% for item in data %}#}
+{#            <li>#}
+{#                <input id="{{ item }}" type="checkbox">#}
+{#                <label class="checklist" for="{{ item }}">{{ item }}</label>#}
+{#            </li>#}
+{#        {% endfor %}#}
+{#    </ul>#}
+{##}
+{#    <form action="/delete" method="POST">#}
+{#        <button type="submit">Delete All</button>#}
+{#    </form>#}
+{##}
+{#</body>#}
+{#</html>#}

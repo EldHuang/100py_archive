@@ -1,0 +1,307 @@
+{% from 'bootstrap5/form.html' import render_form %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My To-Do List</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background-color: #d9b991;
+            background-image:
+                radial-gradient(#a77d54 0.7px, transparent 0.7px);
+            background-size: 12px 12px;
+            font-family: 'DM Mono', monospace;
+            color: #493326;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        /* Main notepad */
+        .notepad {
+            width: 100%;
+            max-width: 550px;
+            background: #fff8e9;
+            padding: 45px 45px 40px;
+            border-radius: 4px;
+            box-shadow:
+                8px 10px 0 #9d704c,
+                12px 16px 25px rgba(64, 39, 20, 0.25);
+            position: relative;
+            border-left: 12px solid #b75c36;
+        }
+
+        /* Notebook holes */
+        .notepad::before {
+            content: "";
+            position: absolute;
+            top: 35px;
+            left: -8px;
+            width: 4px;
+            height: calc(100% - 70px);
+            background: repeating-linear-gradient(
+                to bottom,
+                transparent 0px,
+                transparent 35px,
+                #7e472f 35px,
+                #7e472f 43px,
+                transparent 43px,
+                transparent 65px
+            );
+        }
+
+        .date {
+            text-align: right;
+            font-size: 11px;
+            color: #a17c5c;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            color: #81452e;
+            margin: 5px 0;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #a17c5c;
+            font-size: 12px;
+            margin-bottom: 30px;
+        }
+
+        .divider {
+            border: none;
+            border-top: 2px solid #d9b99a;
+            margin-bottom: 25px;
+        }
+
+        /* Add task form */
+        .add-section {
+            margin-bottom: 30px;
+        }
+
+        .add-section form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* Styling Bootstrap-generated form fields */
+        .add-section input:not([type="hidden"]),
+        .add-section textarea,
+        .add-section select {
+            width: 100%;
+            padding: 12px;
+            background: #fffdf7;
+            border: 2px solid #c89b70;
+            border-radius: 3px;
+            font-family: 'DM Mono', monospace;
+            font-size: 13px;
+            color: #493326;
+        }
+
+        .add-section label {
+            color: #81452e;
+            font-size: 12px;
+        }
+
+        .add-section .btn,
+        .retro-btn {
+            background: #bd6943;
+            color: #fff8e9;
+            border: 2px solid #87452f;
+            border-radius: 3px;
+            padding: 11px 18px;
+            font-family: 'DM Mono', monospace;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 3px 4px 0 #87452f;
+            transition: all 0.15s ease;
+        }
+
+        .add-section .btn:hover,
+        .retro-btn:hover {
+            background: #a85332;
+            transform: translate(2px, 2px);
+            box-shadow: 1px 2px 0 #87452f;
+        }
+
+        .add-section .btn:active,
+        .retro-btn:active {
+            transform: translate(3px, 4px);
+            box-shadow: none;
+        }
+
+        /* Checklist */
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        li {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 13px 8px;
+            border-bottom: 1px dashed #d8b99b;
+            font-size: 14px;
+            min-height: 48px;
+        }
+
+        input[type="checkbox"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 19px;
+            height: 19px;
+            min-width: 19px;
+            border: 2px solid #b76b45;
+            border-radius: 2px;
+            background: #fffdf7;
+            cursor: pointer;
+            position: relative;
+        }
+
+        input[type="checkbox"]:checked {
+            background: #bd6943;
+            border-color: #bd6943;
+        }
+
+        input[type="checkbox"]:checked::after {
+            content: "✓";
+            position: absolute;
+            color: white;
+            font-size: 14px;
+            left: 2px;
+            top: -2px;
+        }
+
+        input[type="checkbox"]:checked + label {
+            text-decoration: line-through;
+            color: #b7a28d;
+        }
+
+        li label {
+            cursor: pointer;
+            flex: 1;
+            line-height: 1.5;
+        }
+
+        /* Empty list message */
+        .empty {
+            text-align: center;
+            color: #ad947b;
+            padding: 25px 0;
+            font-size: 12px;
+        }
+
+        /* Delete button */
+        .delete-section {
+            display: flex;
+            justify-content: center;
+            margin-top: 35px;
+        }
+
+        .delete-btn {
+            background: #e6d3b8;
+            color: #87452f;
+            border-color: #a77d54;
+            box-shadow: 3px 4px 0 #a77d54;
+        }
+
+        .delete-btn:hover {
+            background: #d8b99b;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 10px;
+            color: #b59a7e;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 500px) {
+            .notepad {
+                padding: 35px 22px;
+            }
+
+            h1 {
+                font-size: 34px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="notepad">
+
+        <div class="date">✦ A fresh start ✦</div>
+
+        <h1>My To-Do List</h1>
+
+        <p class="subtitle">
+            little things, one day at a time.
+        </p>
+
+        <hr class="divider">
+
+        <section class="add-section">
+            {{ render_form(add_task) }}
+        </section>
+
+        <ul>
+            {% for item in data %}
+                <li>
+                    <input
+                        id="task-{{ loop.index }}"
+                        type="checkbox"
+                    >
+                    <label for="task-{{ loop.index }}">
+                        {{ item }}
+                    </label>
+                </li>
+            {% else %}
+                <p class="empty">
+                    No tasks yet... enjoy the quiet. ☕
+                </p>
+            {% endfor %}
+        </ul>
+
+        <div class="delete-section">
+            <form action="/delete" method="POST">
+                <button type="submit" class="retro-btn delete-btn">
+                    ✕ DELETE ALL
+                </button>
+            </form>
+        </div>
+
+        <div class="footer">
+            MADE WITH A LITTLE AUTUMN MAGIC
+        </div>
+
+    </main>
+
+</body>
+</html>
+

@@ -1,0 +1,64 @@
+.page-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+}
+
+.site-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-link {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #555555;
+    transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+    color: var(--text);
+}
+
+.nav-btn,
+.nav-btn-outline {
+    padding: 10px 22px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    border-radius: 6px;
+}
+
+.nav-btn {
+    background-color: var(--text);
+    color: var(--bg);
+    border: 1px solid var(--text);
+}
+
+.nav-btn:hover {
+    background-color: #333333;
+    border-color: #333333;
+}
+
+.nav-btn-outline {
+    background-color: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.nav-btn-outline:hover {
+    border-color: var(--text);
+}

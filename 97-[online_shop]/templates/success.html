@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Payment Success
+{% endblock %}
+
+{% block body %}
+    <div class="auth-page">
+        <div class="success-card">
+            <div class="success-icon">&#10003;</div>
+            <h1>Payment Successful</h1>
+            <p class="success-subtitle">Thank you for your order. Your transaction has been completed.</p>
+            <a href="{{ url_for("home") }}"><button class="btn-primary">Return to Dashboard</button></a>
+        </div>
+    </div>
+{% endblock %}

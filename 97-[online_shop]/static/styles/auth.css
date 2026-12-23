@@ -1,0 +1,106 @@
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    background-color: var(--bg);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 48px 40px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background-color: var(--bg);
+}
+
+.auth-brand {
+    display: inline-block;
+    font-size: 1.1rem;
+    color: #777777;
+    margin-bottom: 28px;
+}
+
+.auth-title {
+    font-size: 2rem;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+}
+
+.auth-subtitle {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    margin: 0 0 32px;
+}
+
+.auth-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.auth-form label,
+.auth-form .form-label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #444444;
+    margin-bottom: 6px;
+}
+
+.auth-form input,
+.auth-form .form-control {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 0.92rem;
+    font-family: var(--font-sans);
+    color: var(--text);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    outline: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.auth-form input:focus,
+.auth-form .form-control:focus {
+    background-color: var(--bg);
+    border-color: var(--text);
+}
+
+.auth-form input[type="submit"],
+.auth-form .btn,
+.auth-form .btn-primary {
+    width: 100%;
+    margin-top: 8px;
+    padding: 13px 24px;
+    background-color: var(--text);
+    color: var(--bg);
+    border: 1px solid var(--text);
+    border-radius: 6px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.auth-form input[type="submit"]:hover,
+.auth-form .btn:hover,
+.auth-form .btn-primary:hover {
+    background-color: #333333;
+    border-color: #333333;
+}
+
+.auth-footer {
+    margin: 28px 0 0;
+    text-align: center;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+}
+
+.auth-footer a {
+    color: var(--text);
+    font-weight: 500;
+    border-bottom: 1px solid var(--text);
+}

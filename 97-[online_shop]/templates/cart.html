@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Cart
+{% endblock %}
+
+{% block body %}
+    <div class="page-wrapper">
+        <header class="site-nav">
+            <a class="brand" href="{{ url_for("home") }}">Stradivarius Shop</a>
+            <nav class="nav-links">
+                <a href="{{ url_for("dashboard") }}"><button class="nav-btn-outline">Dashboard</button></a>
+            </nav>
+        </header>
+
+        <main class="cart-main">
+            <h1 class="cart-title">Cart</h1>
+
+            <div class="cart_item">
+                {% if user_cart|length == 0 %}
+                    <div class="cart-empty">
+                        <h2>Nothing in your cart currently...</h2>
+                        <a href="{{ url_for("dashboard") }}"><button class="btn-secondary">Browse Collection</button></a>
+                    </div>
+                {% else %}
+                    {% for item in user_cart %}
+                        <div class="item_card" id="{{ item.id }}">
+                            <div class="cart-item-info">
+                                <h4>{{ item.name }}</h4>
+                                <p>${{ item.price }}</p>
+                            </div>
+                            <a href="{{ url_for("remove", id_=item.id) }}"><button class="btn-remove">Remove</button></a>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            </div>
+
+            <div class="cart-checkout-bar">
+                <form action="{{ url_for('checkout') }}" method="POST">
+                    <button type="submit" class="btn-primary checkout-btn">
+                        Checkout
+                    </button>
+                </form>
+            </div>
+        </main>
+    </div>
+{% endblock %}

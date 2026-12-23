@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit</title>
+</head>
+<body>
+    <h1>Edit Rating Page</h1>
+    <h2>Book Title: {{ title }}</h2>
+    <h2>Current Book Rating: {{ current_rating }}</h2>
+    <form action="/edit/id={{ id }}" method="POST">
+        <label for="new_rating">New Rating: </label>
+        <input type="text" id="new_rating" name="new_rating" />
+        <button type=submit>Submit</button>
+    </form>
+</body>
+</html>

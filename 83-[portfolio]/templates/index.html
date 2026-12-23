@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Eldridge Huang</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
+</head>
+
+
+<body>
+    {#    Header    #}
+    <div class="container">
+      <header
+        class="d-flex flex-wrap justify-content-center py-3 mb-4 border-bottom"
+      >
+        <a
+          href="/"
+          class="d-flex align-items-center mb-3 md:mb-0 md:me-auto theme-inverse text-decoration-none"
+          ><svg class="bi me-2" width="40" height="32" aria-hidden="true">
+            <use href="#bootstrap"></use></svg
+          ><span class="fs-xl">Eldridge Huang</span></a
+        >
+        <ul class="nav">
+          <li class="nav-item"><a href="{{ url_for("home") }}#home" class="nav-link">Home</a></li>
+          <li class="nav-item"><a href="{{ url_for("home") }}#about" class="nav-link">About</a></li>
+          <li class="nav-item"><a href="{{ url_for("home") }}#projects" class="nav-link">Projects</a></li>
+        </ul>
+      </header>
+    </div>
+
+    {#    HERO    #}
+    <div id="home" class="container 2xl:col-8 px-4 py-5" style="margin-bottom: 100px;">
+      <div class="row lg:flex-row-reverse align-items-center g-5 py-5">
+        <div class="col-10 sm:col-8 lg:col-6">
+          <img src="{{ url_for("static", filename="title_img.jpeg") }}" class="d-block lg:mx-auto img-fluid" width="700" height="500" loading="lazy" style="border-radius: 20px;" />
+        </div>
+        <div class="lg:col-6">
+          <h1 class="fs-4xl fw-bold fg-emphasis-inverse lh-1 mb-3">Eldridge Huang,</h1>
+          <h1 class="fs-4xl fw-bold fg-emphasis-inverse lh-1 mb-3">A Portfolio</h1>
+          <p class="fs-lg fw-light">
+              Who Am I? Well, you're about to find out.
+              Take a scroll through the pages below to find out truly who I am,
+              what I do, and what I'm qualified for. Projects, styles, and information
+              are all hiding below. Everyone starts somewhere on their journey. Go ahead, and dive in.
+          </p>
+          <div class="d-grid gap-2 md:d-flex md:justify-content-start">
+            <a href="{{ url_for("home") }}#about"><button type="button" class="btn-solid theme-primary btn-lg px-4 md:me-2">About</button></a>
+              <a href="{{ url_for("home") }}#projects"><button type="button" class="btn-outline theme-secondary btn-lg px-4">Projects</button></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {#    ABOUT    #}
+    <div class="container px-4 py-5" id="about">
+      <h2 class="pb-2 border-bottom">About</h2>
+      <div class="row g-4 py-5 row-cols-1 lg:row-cols-3">
+        <div class="feature col">
+          <div style="border-radius: 5px;" class="feature-icon d-inline-flex align-items-center justify-content-center theme-primary theme-contrast bg-gradient fs-3xl mb-3">
+            <svg class="bi" width="1em" height="1em" aria-hidden="true">
+              <use width="100%" height="100%" href="../static/hammer.svg"></use>
+            </svg>
+          </div>
+          <h3 class="fs-2xl">Hard Working</h3>
+          <p>
+              The best of the best always work hard. No matter how large
+              or how small the task is, someone smart and at the top of
+              their class will always step in and lend a helping hand.
+          </p>
+        </div>
+        <div class="feature col">
+          <div style="border-radius: 5px;" class="feature-icon d-inline-flex align-items-center justify-content-center theme-primary theme-contrast bg-gradient fs-3xl mb-3">
+            <svg class="bi" width="1em" height="1em" aria-hidden="true">
+              <use width="100%" height="100%" href="../static/pencil.svg"></use>
+            </svg>
+          </div>
+          <h3 class="fs-2xl">Organized</h3>
+          <p>
+            Staying organized is the secret to transforming daily chaos
+              into a sense of calm and control. By creating structured
+              systems, you clear the mental
+              clutter that breeds stress and procrastination.
+          </p>
+        </div>
+        <div class="feature col">
+          <div style="border-radius: 5px;" class="feature-icon d-inline-flex align-items-center justify-content-center theme-primary theme-contrast bg-gradient fs-3xl mb-3">
+            <svg class="bi" width="1em" height="1em" aria-hidden="true">
+              <use width="100%" height="100%" href="../static/hourglass.svg"></use>
+            </svg>
+          </div>
+          <h3 class="fs-2xl">Patient</h3>
+          <p>
+            Patience is the quiet strength that allows us to
+              navigate life’s uncertainties without losing
+              our peace. It reminds us that meaningful growth,
+              healing, and success all require time to unfold naturally.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    {#    PROJECTS    #}
+    <div id="projects" class="container mt-5">
+        <hr style="margin-bottom: 25px;" />
+        <div class="d-flex flex-row gap-10 justify-content-center">
+
+            <div class="card" style="width: 18rem;">
+                <div class="card-body">
+                    <img src="../static/100daysofpy.jpeg" style="border-radius: 10px;" />
+                    <h5>100 Days of Python - Udemy</h5>
+                    <p class="card-text">
+                        First, and current <a href="https://www.udemy.com/course/100-days-of-code/">course</a>
+                        that is being worked on.
+                        Devoted years into this course. Had to stay organized, and on top of
+                        school and other extracurriculars.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card" style="width: 18rem;">
+                <div class="card-body">
+                    <img src="../static/garminwatch.jpeg" style="border-radius: 10px;" />
+                    <h5 class="card-title">Garmin API Statistics</h5>
+                    <p class="card-text">
+                        Created a <a href="https://github.com/EldHuang/garmin-data">program</a>
+                        that fetches data from garmin and turns it
+                        into viewable graphs. AI such as ChatGPT and Claude were used.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card" style="width: 18rem;">
+                <div class="card-body">
+                    <img src="../static/email_logos.jpeg" style="border-radius: 10px;" />
+                    <h5 class="card-title">Daily Emailer</h5>
+                    <p class="card-text">
+                        Created a <a href="https://github.com/EldHuang/daily-email">program</a>
+                        the emails yourself every morning with
+                        your upgraded canvas grades. Changes color based on if your score.
+                        My first real project.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL" crossorigin="anonymous"></script>
+
+</body>
+
+</html>
